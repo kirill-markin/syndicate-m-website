@@ -115,7 +115,7 @@ export default function Home() {
           <h1 className="text-4xl min-[360px]:text-5xl md:text-8xl lg:text-9xl font-bold mb-4 tracking-tight md:mb-0">
             {siteConfig.site.homepage.hero.title}
           </h1>
-          <div className="mx-auto max-w-3xl pb-8 pt-4 md:flex md:w-full md:flex-1 md:flex-col md:justify-center md:py-4">
+          <div className="mx-auto max-w-3xl pb-8 pt-4 md:flex md:w-full md:flex-1 md:flex-col md:justify-center md:pb-16 md:pt-8">
             <p className="text-base leading-relaxed">
               {siteConfig.site.homepage.hero.subtitle}
             </p>
