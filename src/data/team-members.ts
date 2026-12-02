@@ -33,7 +33,7 @@ export const teamMembers: TeamMembersData = {
       name: "Kirill",
       fullName: "Kirill Markin",
       role: "Staff Software Engineer, ex-founder",
-      location: "Barcelona, Spain",
+      location: "London, United Kingdom",
       bio: "12+ years of experience. Builds open-source products and mentors engineers. Works as a fractional CTO and AI technical mentor, and judges at Founder Institute and MassChallenge.",
       projects: [
         {
@@ -196,7 +196,7 @@ export const teamMembers: TeamMembersData = {
       name: "Alex",
       fullName: "Alex Markin",
       role: "Student, artist, specialty coffee barista",
-      location: "Copenhagen, Denmark",
+      location: "Amsterdam / Berlin / Copenhagen",
       bio: "Founder of Louppe. Work spans visual arts, documentary photography, writing, video editing, and open creative software.",
       projects: [
         {

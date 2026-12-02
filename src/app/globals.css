@@ -55,24 +55,24 @@
   --shadow-2xl: 0 1px 3px 0px oklch(0 0 0 / 0.13);
 }
 
-/* Night version of the same paper: follows the OS setting, no toggle. */
+/* True black at night: follows the OS setting, no toggle. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.21 0.004 100);
-    --foreground: oklch(0.93 0.004 100);
-    --card: oklch(0.21 0.004 100);
-    --card-foreground: oklch(0.93 0.004 100);
-    --popover: oklch(0.27 0.004 100);
-    --popover-foreground: oklch(0.93 0.004 100);
-    /* The PEOPLE card flips to a light sheet so it still stands out. */
-    --primary: oklch(0.91 0.004 100);
-    --primary-foreground: oklch(0.21 0.004 100);
-    --secondary: oklch(0.21 0.004 100);
-    --secondary-foreground: var(--accent-on-dark);
-    --muted: oklch(0.27 0.004 100);
-    --muted-foreground: oklch(0.72 0.004 100);
+    --background: oklch(0 0 0);
+    --foreground: oklch(0.93 0 0);
+    --card: oklch(0 0 0);
+    --card-foreground: oklch(0.93 0 0);
+    --popover: oklch(0.18 0 0);
+    --popover-foreground: oklch(0.93 0 0);
+    /* The PEOPLE card stays a dim grey panel with the lime pill. */
+    --primary: oklch(0.2 0 0);
+    --primary-foreground: oklch(0.93 0 0);
+    --secondary: var(--accent-on-dark);
+    --secondary-foreground: oklch(0.14 0 0);
+    --muted: oklch(0.18 0 0);
+    --muted-foreground: oklch(0.72 0 0);
     --accent: var(--accent-on-dark);
-    --accent-foreground: oklch(0.21 0.004 100);
+    --accent-foreground: oklch(0.14 0 0);
     --link-accent: var(--accent-on-dark);
     --destructive: oklch(0.62 0.19 27.12);
     --border: oklch(1 0 0 / 22%);
