@@ -32,9 +32,9 @@ export const teamMembers: TeamMembersData = {
       id: "kirill",
       name: "Kirill",
       fullName: "Kirill Markin",
-      role: "Staff Software Engineer, ex-founder",
+      role: "Member of Technical Staff at Codos",
       location: "London, United Kingdom",
-      bio: "12+ years of experience. Builds open-source products and mentors engineers. Works as a fractional CTO and AI technical mentor, and judges at Founder Institute and MassChallenge.",
+      bio: "Software engineer and ex-founder with 12+ years of experience. Builds open-source products, mentors engineers, and judges at Founder Institute and MassChallenge.",
       projects: [
         {
           name: "Nibomo",
@@ -42,19 +42,9 @@ export const teamMembers: TeamMembersData = {
           url: "https://nibomo.com/"
         },
         {
-          name: "Expense Budget Tracker",
-          desc: "Open-source personal finance tracker for budgets in multiple currencies",
+          name: "Nentaf",
+          desc: "Open-source expense and budget tracker with multiple currencies, formerly Expense Budget Tracker",
           url: "https://nentaf.com/"
-        },
-        {
-          name: "repo-to-text",
-          desc: "Turns a repository into a single text file for LLMs",
-          url: "https://github.com/kirill-markin/repo-to-text"
-        },
-        {
-          name: "Articles",
-          desc: "Writing on coding with AI agents",
-          url: "https://kirill-markin.com/articles/"
         }
       ],
       social_links: [
@@ -99,19 +89,14 @@ export const teamMembers: TeamMembersData = {
       bio: "10+ years launching projects from scratch: educational programs, festivals, events, digital products, charity projects. Most recently built operations in startups. Now runs a private neurointegration practice, helps people set up AI for their lives, and produces launches for teams.",
       projects: [
         {
-          name: "Neurointegration",
-          desc: "Private practice and groups",
+          name: "All Settled",
+          desc: "Advent calendar app: one small task a day, so you reach the holidays unburdened. In Russian",
+          url: "https://apps.apple.com/app/id6837903831"
+        },
+        {
+          name: "Mind-hearted",
+          desc: "Neurointegration coaching in a group or one-on-one",
           url: "https://mind-hearted.com/en/"
-        },
-        {
-          name: "Producing & operations",
-          desc: "Launches and fractional operations for teams",
-          url: "https://www.markinakv.com/ops/"
-        },
-        {
-          name: "Charity",
-          desc: "An international foundation for children, schools in Kenya and Burundi",
-          url: "https://www.markinakv.com/charity.html"
         }
       ],
       social_links: [
@@ -160,11 +145,6 @@ export const teamMembers: TeamMembersData = {
           name: "Outrizz",
           desc: "AI event-marketing platform, 30K+ leads",
           url: "https://andrey-markin.com/projects/outrizz-ai"
-        },
-        {
-          name: "Helping to Leave",
-          desc: "Internal tools for a team that evacuates Ukrainians from war zones",
-          url: "https://helpingtoleave.org/en"
         }
       ],
       social_links: [
@@ -203,21 +183,6 @@ export const teamMembers: TeamMembersData = {
           name: "Louppe",
           desc: "Free, open-source, keyboard-first Mac app for culling photos and videos",
           url: "https://louppe.eu/"
-        },
-        {
-          name: "Nibomo",
-          desc: "Active contributor to the open-source flashcards app",
-          url: "https://nibomo.com/"
-        },
-        {
-          name: "“The authoritarian playbook is always the same”",
-          desc: "New York Times summer reading contest winner",
-          url: "https://www.nytimes.com/2025/06/24/learning/the-authoritarian-playbook-is-always-the-same-the-week-1-winner-of-our-summer-reading-contest.html"
-        },
-        {
-          name: "Coffee recipe calculator",
-          desc: "Choose a recipe, adjust the quantities, and brew it your way",
-          url: "https://alex-markin.com/coffee"
         }
       ],
       social_links: [
