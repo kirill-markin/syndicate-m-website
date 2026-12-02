@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
@@ -18,7 +18,15 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Meet Kirill, Katerina, Andrey, and Alex Markin—a family working across AI engineering, operations, coaching, and visual arts in Europe.";
+  "Meet Kirill, Katerina, Andrey, and Alex Markin—a family working across software engineering, operations, coaching, and visual arts, with the projects each of them is building.";
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ebebeb" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,

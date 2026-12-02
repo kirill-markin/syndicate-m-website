@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "The family website of Kirill, Katerina, Andrey, and Alex Markin.",
     start_url: "/",
     display: "browser",
-    background_color: "#efefef",
-    theme_color: "#efefef",
+    background_color: "#ebebeb",
+    theme_color: "#ebebeb",
     icons: [
       {
         src: "/favicon.ico",

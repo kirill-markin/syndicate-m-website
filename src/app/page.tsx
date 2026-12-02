@@ -49,11 +49,16 @@ export default function Home() {
             item: {
               "@type": "Person",
               name: member.fullName,
+              jobTitle: member.role,
               description: member.bio,
-              homeLocation: {
-                "@type": "Place",
-                name: member.location,
-              },
+              ...(member.nomadic
+                ? {}
+                : {
+                    homeLocation: {
+                      "@type": "Place",
+                      name: member.location,
+                    },
+                  }),
               ...(personalSite ? { url: personalSite } : {}),
               sameAs,
             },
@@ -124,32 +129,78 @@ export default function Home() {
       <main className="px-6">
         {/* Team Members Sections */}
         <div className="max-w-4xl mx-auto space-y-16 mb-20">
-          {teamMembers.members.map((member) => (
-            <section key={member.id} className="text-center">
-              <h2 className="text-2xl font-bold mb-3 uppercase tracking-wider">
-                {member.name}
-              </h2>
-              <p className="font-system mb-4 text-sm text-muted-foreground">
-                {member.location}
-              </p>
-              <p className="leading-relaxed max-w-2xl mx-auto mb-4 text-base">
-                {member.bio}
-              </p>
-              <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 sm:gap-x-5">
-                {member.social_links.map((link) => (
-                  <a
-                    key={link.platform}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-system text-sm lowercase text-muted-foreground underline decoration-current underline-offset-4 transition-colors hover:text-link-accent"
-                  >
-                    {link.platform}
-                  </a>
-                ))}
-              </div>
-            </section>
-          ))}
+          {teamMembers.members.map((member) => {
+            const personalSite = member.social_links.find(
+              (link) => link.platform === "site"
+            )?.url;
+            return (
+              <section key={member.id} className="text-center">
+                <h2 className="text-2xl font-bold mb-2 uppercase tracking-wider">
+                  {personalSite ? (
+                    <a
+                      href={personalSite}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors hover:text-link-accent"
+                    >
+                      {member.name}
+                    </a>
+                  ) : (
+                    member.name
+                  )}
+                </h2>
+                <p className="mx-auto mb-1 max-w-2xl text-base leading-snug">
+                  {member.role}
+                </p>
+                <p className="font-system mb-5 text-sm text-muted-foreground">
+                  {member.location}
+                </p>
+                <p className="leading-relaxed max-w-2xl mx-auto mb-6 text-base">
+                  {member.bio}
+                </p>
+                <div className="mx-auto mb-6 max-w-2xl text-left">
+                  <h3 className="font-system mb-2 text-sm font-normal lowercase text-muted-foreground">
+                    projects
+                  </h3>
+                  <ul className="border-t border-border">
+                    {member.projects.map((project) => (
+                      <li
+                        key={project.url}
+                        className="grid gap-x-6 gap-y-0.5 border-b border-border py-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline"
+                      >
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="justify-self-start font-medium underline decoration-muted-foreground/50 underline-offset-4 transition-colors hover:text-link-accent hover:decoration-current"
+                        >
+                          {project.name}
+                        </a>
+                        {project.desc && (
+                          <span className="text-sm leading-snug text-muted-foreground">
+                            {project.desc}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 sm:gap-x-5">
+                  {member.social_links.map((link) => (
+                    <a
+                      key={link.platform}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-system text-sm lowercase text-muted-foreground underline decoration-current underline-offset-4 transition-colors hover:text-link-accent"
+                    >
+                      {link.platform}
+                    </a>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
 
         {/* People Section */}
@@ -167,7 +218,7 @@ export default function Home() {
               <Button
                 asChild
                 variant="secondary"
-                className="max-w-full justify-self-end rounded-full"
+                className="max-w-full justify-self-end rounded-full focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
               >
                 <Link
                   href={
