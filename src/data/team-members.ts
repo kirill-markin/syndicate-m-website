@@ -38,7 +38,7 @@ export const teamMembers: TeamMembersData = {
       projects: [
         {
           name: "Nibomo",
-          desc: "Free open-source flashcards app with spaced repetition and offline sync",
+          desc: "Open-source flashcards app with spaced repetition and offline sync",
           url: "https://nibomo.com/"
         },
         {
@@ -90,7 +90,7 @@ export const teamMembers: TeamMembersData = {
       projects: [
         {
           name: "All Settled",
-          desc: "Advent calendar app: one small task a day, so you reach the holidays unburdened. In Russian",
+          desc: "Advent calendar app in Russian: one small task a day, so you reach the holidays unburdened",
           url: "https://apps.apple.com/app/id6837903831"
         },
         {
@@ -181,7 +181,7 @@ export const teamMembers: TeamMembersData = {
       projects: [
         {
           name: "Louppe",
-          desc: "Free, open-source, keyboard-first Mac app for culling photos and videos",
+          desc: "Open-source, keyboard-first Mac app for culling photos and videos",
           url: "https://louppe.eu/"
         }
       ],
