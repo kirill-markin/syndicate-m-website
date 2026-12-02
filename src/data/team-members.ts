@@ -11,6 +11,8 @@ export interface TeamMember {
   fullName: string;
   role: string;
   location: string;
+  /** No fixed home; location is shown as text but not emitted as a Place. */
+  nomadic?: boolean;
   bio: string;
   projects: TeamProject[];
   social_links: Array<{
@@ -30,9 +32,9 @@ export const teamMembers: TeamMembersData = {
       id: "kirill",
       name: "Kirill",
       fullName: "Kirill Markin",
-      role: "Staff Software Engineer · ex-founder",
+      role: "Staff Software Engineer, ex-founder",
       location: "Barcelona, Spain",
-      bio: "Staff Software Engineer and ex-founder with 12+ years of experience. Builds open-source products, writes about coding with AI agents, and mentors engineers. Works as a fractional CTO and AI technical mentor, and judges at Founder Institute and MassChallenge.",
+      bio: "12+ years of experience. Builds open-source products and mentors engineers. Works as a fractional CTO and AI technical mentor, and judges at Founder Institute and MassChallenge.",
       projects: [
         {
           name: "Nibomo",
@@ -91,8 +93,9 @@ export const teamMembers: TeamMembersData = {
       id: "kate",
       name: "Katerina",
       fullName: "Katerina Markina",
-      role: "Operations manager · producer · coach · neurointegration trainer",
+      role: "Operations manager, producer, coach, neurointegration trainer",
       location: "Digital nomad",
+      nomadic: true,
       bio: "10+ years launching projects from scratch: educational programs, festivals, events, digital products, charity projects. Most recently built operations in startups. Now runs a private neurointegration practice, helps people set up AI for their lives, and produces launches for teams.",
       projects: [
         {
@@ -141,7 +144,7 @@ export const teamMembers: TeamMembersData = {
       fullName: "Andrey Markin",
       role: "Senior Software Engineer at JetBrains",
       location: "Barcelona, Spain",
-      bio: "AI-native product engineer with 6+ years shipping AI products end to end. Builds autonomous agent pipelines with validation loops and cares how the product feels. Took two platforms from zero to launch (15K MAU, 30K+ leads) and now builds ThinkRail, an open-source agent workspace, at JetBrains.",
+      bio: "AI-native product engineer with 6+ years shipping AI products end to end. Builds autonomous agent pipelines with validation loops and cares how the product feels. Took two platforms from zero to launch (15K MAU, 30K+ leads) and now builds ThinkRail, an open-source agent workspace.",
       projects: [
         {
           name: "ThinkRail",
@@ -194,7 +197,7 @@ export const teamMembers: TeamMembersData = {
       fullName: "Alex Markin",
       role: "Student, artist, specialty coffee barista",
       location: "Copenhagen, Denmark",
-      bio: "Student, artist, specialty coffee barista, and founder of Louppe. Work spans visual arts, documentary photography, writing, video editing, and open creative software.",
+      bio: "Founder of Louppe. Work spans visual arts, documentary photography, writing, video editing, and open creative software.",
       projects: [
         {
           name: "Louppe",
@@ -213,7 +216,7 @@ export const teamMembers: TeamMembersData = {
         },
         {
           name: "Coffee recipe calculator",
-          desc: "",
+          desc: "Choose a recipe, adjust the quantities, and brew it your way",
           url: "https://alex-markin.com/coffee"
         }
       ],

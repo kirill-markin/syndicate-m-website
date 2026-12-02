@@ -51,18 +51,16 @@ export default function Home() {
               name: member.fullName,
               jobTitle: member.role,
               description: member.bio,
-              homeLocation: {
-                "@type": "Place",
-                name: member.location,
-              },
+              ...(member.nomadic
+                ? {}
+                : {
+                    homeLocation: {
+                      "@type": "Place",
+                      name: member.location,
+                    },
+                  }),
               ...(personalSite ? { url: personalSite } : {}),
               sameAs,
-              subjectOf: member.projects.map((project) => ({
-                "@type": "CreativeWork",
-                name: project.name,
-                ...(project.desc ? { description: project.desc } : {}),
-                url: project.url,
-              })),
             },
           };
         }),
@@ -153,13 +151,13 @@ export default function Home() {
                   {member.projects.map((project) => (
                     <li
                       key={project.url}
-                      className="grid gap-x-6 gap-y-0.5 border-b border-border py-2.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-baseline"
+                      className="grid gap-x-6 gap-y-0.5 border-b border-border py-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline"
                     >
                       <a
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="justify-self-start font-medium underline decoration-border underline-offset-4 transition-colors hover:text-link-accent hover:decoration-current"
+                        className="justify-self-start font-medium underline decoration-muted-foreground/50 underline-offset-4 transition-colors hover:text-link-accent hover:decoration-current"
                       >
                         {project.name}
                       </a>
@@ -204,7 +202,7 @@ export default function Home() {
               <Button
                 asChild
                 variant="secondary"
-                className="max-w-full justify-self-end rounded-full focus-visible:ring-primary-foreground/60"
+                className="max-w-full justify-self-end rounded-full focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
               >
                 <Link
                   href={
