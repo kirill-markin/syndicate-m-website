@@ -17,14 +17,16 @@ function buildMarkdown(teamData: TeamMembersData, siteConfig: SiteConfig) {
   ];
   for (const member of teamData.members) {
     lines.push(`## ${member.name}`, "");
-    if (member.location) {
-      lines.push(member.location, "");
+    lines.push(`${member.role} — ${member.location}`, "");
+    lines.push(member.bio, "");
+    lines.push("### Projects", "");
+    for (const project of member.projects) {
+      const title = `[${project.name}](${project.url})`;
+      lines.push(project.desc ? `- ${title}: ${project.desc}` : `- ${title}`);
     }
-    if (member.bio) {
-      lines.push(member.bio, "");
-    }
-    for (const link of member.social_links ?? []) {
-      lines.push(`- ${link.platform}: ${link.url}`);
+    lines.push("", "### Links", "");
+    for (const link of member.social_links) {
+      lines.push(`- [${link.platform}](${link.url})`);
     }
     lines.push("");
   }

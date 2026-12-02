@@ -49,6 +49,7 @@ export default function Home() {
             item: {
               "@type": "Person",
               name: member.fullName,
+              jobTitle: member.role,
               description: member.bio,
               homeLocation: {
                 "@type": "Place",
@@ -56,6 +57,12 @@ export default function Home() {
               },
               ...(personalSite ? { url: personalSite } : {}),
               sameAs,
+              subjectOf: member.projects.map((project) => ({
+                "@type": "CreativeWork",
+                name: project.name,
+                ...(project.desc ? { description: project.desc } : {}),
+                url: project.url,
+              })),
             },
           };
         }),
@@ -126,15 +133,45 @@ export default function Home() {
         <div className="max-w-4xl mx-auto space-y-16 mb-20">
           {teamMembers.members.map((member) => (
             <section key={member.id} className="text-center">
-              <h2 className="text-2xl font-bold mb-3 uppercase tracking-wider">
+              <h2 className="text-2xl font-bold mb-2 uppercase tracking-wider">
                 {member.name}
               </h2>
-              <p className="font-system mb-4 text-sm text-muted-foreground">
+              <p className="mx-auto mb-1 max-w-2xl text-base leading-snug">
+                {member.role}
+              </p>
+              <p className="font-system mb-5 text-sm text-muted-foreground">
                 {member.location}
               </p>
-              <p className="leading-relaxed max-w-2xl mx-auto mb-4 text-base">
+              <p className="leading-relaxed max-w-2xl mx-auto mb-6 text-base">
                 {member.bio}
               </p>
+              <div className="mx-auto mb-6 max-w-2xl text-left">
+                <h3 className="font-system mb-2 text-sm font-normal lowercase text-muted-foreground">
+                  projects
+                </h3>
+                <ul className="border-t border-border">
+                  {member.projects.map((project) => (
+                    <li
+                      key={project.url}
+                      className="grid gap-x-6 gap-y-0.5 border-b border-border py-2.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-baseline"
+                    >
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="justify-self-start font-medium underline decoration-border underline-offset-4 transition-colors hover:text-link-accent hover:decoration-current"
+                      >
+                        {project.name}
+                      </a>
+                      {project.desc && (
+                        <span className="text-sm leading-snug text-muted-foreground">
+                          {project.desc}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 sm:gap-x-5">
                 {member.social_links.map((link) => (
                   <a
@@ -167,7 +204,7 @@ export default function Home() {
               <Button
                 asChild
                 variant="secondary"
-                className="max-w-full justify-self-end rounded-full"
+                className="max-w-full justify-self-end rounded-full focus-visible:ring-primary-foreground/60"
               >
                 <Link
                   href={

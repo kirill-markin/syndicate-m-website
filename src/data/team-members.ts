@@ -1,9 +1,18 @@
+export interface TeamProject {
+  name: string;
+  /** Empty when the name already says what it is. */
+  desc: string;
+  url: string;
+}
+
 export interface TeamMember {
   id: string;
   name: string;
   fullName: string;
+  role: string;
   location: string;
   bio: string;
+  projects: TeamProject[];
   social_links: Array<{
     platform: string;
     url: string;
@@ -21,8 +30,31 @@ export const teamMembers: TeamMembersData = {
       id: "kirill",
       name: "Kirill",
       fullName: "Kirill Markin",
+      role: "Staff Software Engineer · ex-founder",
       location: "Barcelona, Spain",
-      bio: "Staff Software Engineer with 12+ years of technical leadership across AI products and data platforms. Built an LLM platform that accelerated enterprise integrations 7× and helped move SOAX from 15th to 3rd in an industry benchmark.",
+      bio: "Staff Software Engineer and ex-founder with 12+ years of experience. Builds open-source products, writes about coding with AI agents, and mentors engineers. Works as a fractional CTO and AI technical mentor, and judges at Founder Institute and MassChallenge.",
+      projects: [
+        {
+          name: "Nibomo",
+          desc: "Free open-source flashcards app with spaced repetition and offline sync",
+          url: "https://nibomo.com/"
+        },
+        {
+          name: "Expense Budget Tracker",
+          desc: "Open-source personal finance tracker for budgets in multiple currencies",
+          url: "https://nentaf.com/"
+        },
+        {
+          name: "repo-to-text",
+          desc: "Turns a repository into a single text file for LLMs",
+          url: "https://github.com/kirill-markin/repo-to-text"
+        },
+        {
+          name: "Articles",
+          desc: "Writing on coding with AI agents",
+          url: "https://kirill-markin.com/articles/"
+        }
+      ],
       social_links: [
         {
           platform: "site",
@@ -33,12 +65,20 @@ export const teamMembers: TeamMembersData = {
           url: "https://www.linkedin.com/in/kirill-markin/"
         },
         {
-          platform: "insta",
-          url: "https://www.instagram.com/kirill.markin.kira/"
+          platform: "youtube",
+          url: "https://www.youtube.com/@kirill-markin"
         },
         {
           platform: "github",
           url: "https://github.com/kirill-markin"
+        },
+        {
+          platform: "telegram",
+          url: "https://t.me/kirmark"
+        },
+        {
+          platform: "insta",
+          url: "https://www.instagram.com/kirill.markin.kira/"
         },
         {
           platform: "x",
@@ -51,20 +91,38 @@ export const teamMembers: TeamMembersData = {
       id: "kate",
       name: "Katerina",
       fullName: "Katerina Markina",
-      location: "Plovdiv, Bulgaria",
-      bio: "Operations manager with experience across B2B SaaS, adtech, theatre, education, and charity. Builds meaningful, predictable systems for team and product growth; certified neurointegration trainer and ICF-standard coach in training.",
+      role: "Operations manager · producer · coach · neurointegration trainer",
+      location: "Digital nomad",
+      bio: "10+ years launching projects from scratch: educational programs, festivals, events, digital products, charity projects. Most recently built operations in startups. Now runs a private neurointegration practice, helps people set up AI for their lives, and produces launches for teams.",
+      projects: [
+        {
+          name: "Neurointegration",
+          desc: "Private practice and groups",
+          url: "https://mind-hearted.com/en/"
+        },
+        {
+          name: "Producing & operations",
+          desc: "Launches and fractional operations for teams",
+          url: "https://www.markinakv.com/ops/"
+        },
+        {
+          name: "Charity",
+          desc: "An international foundation for children, schools in Kenya and Burundi",
+          url: "https://www.markinakv.com/charity.html"
+        }
+      ],
       social_links: [
         {
           platform: "site",
           url: "https://www.markinakv.com/"
         },
         {
-          platform: "insta",
-          url: "https://www.instagram.com/markinakv"
-        },
-        {
           platform: "linkedin",
           url: "https://www.linkedin.com/in/katerina-markina/"
+        },
+        {
+          platform: "insta",
+          url: "https://www.instagram.com/markinakv"
         },
         {
           platform: "telegram",
@@ -81,8 +139,31 @@ export const teamMembers: TeamMembersData = {
       id: "andrey",
       name: "Andrey",
       fullName: "Andrey Markin",
+      role: "Senior Software Engineer at JetBrains",
       location: "Barcelona, Spain",
-      bio: "Full-Stack AI Software Engineer specializing in AI-powered web applications. With 6+ years of experience and 40+ deployed apps, he helps businesses move from idea to production using modern TypeScript and AI tooling.",
+      bio: "AI-native product engineer with 6+ years shipping AI products end to end. Builds autonomous agent pipelines with validation loops and cares how the product feels. Took two platforms from zero to launch (15K MAU, 30K+ leads) and now builds ThinkRail, an open-source agent workspace, at JetBrains.",
+      projects: [
+        {
+          name: "ThinkRail",
+          desc: "Open-source agent workspace at JetBrains, 8K+ stars",
+          url: "https://andrey-markin.com/projects/thinkrail"
+        },
+        {
+          name: "PickArt",
+          desc: "Art marketplace launched from zero in two months, 15K monthly users",
+          url: "https://andrey-markin.com/projects/pickart"
+        },
+        {
+          name: "Outrizz",
+          desc: "AI event-marketing platform, 30K+ leads",
+          url: "https://andrey-markin.com/projects/outrizz-ai"
+        },
+        {
+          name: "Helping to Leave",
+          desc: "Internal tools for a team that evacuates Ukrainians from war zones",
+          url: "https://helpingtoleave.org/en"
+        }
+      ],
       social_links: [
         {
           platform: "site",
@@ -99,6 +180,10 @@ export const teamMembers: TeamMembersData = {
         {
           platform: "x",
           url: "https://x.com/mark_life_108"
+        },
+        {
+          platform: "telegram",
+          url: "https://t.me/mark_life_108"
         }
       ],
       photo: "/images/team/andrey.jpg"
@@ -107,28 +192,55 @@ export const teamMembers: TeamMembersData = {
       id: "alex",
       name: "Alex",
       fullName: "Alex Markin",
+      role: "Student, artist, specialty coffee barista",
       location: "Copenhagen, Denmark",
-      bio: "High school student in the IB Diploma Programme. Artist focused on photography, painting, and video. Specialty coffee barista at Darcy's Kaffee in Copenhagen.",
+      bio: "Student, artist, specialty coffee barista, and founder of Louppe. Work spans visual arts, documentary photography, writing, video editing, and open creative software.",
+      projects: [
+        {
+          name: "Louppe",
+          desc: "Free, open-source, keyboard-first Mac app for culling photos and videos",
+          url: "https://louppe.eu/"
+        },
+        {
+          name: "Nibomo",
+          desc: "Active contributor to the open-source flashcards app",
+          url: "https://nibomo.com/"
+        },
+        {
+          name: "“The authoritarian playbook is always the same”",
+          desc: "New York Times summer reading contest winner",
+          url: "https://www.nytimes.com/2025/06/24/learning/the-authoritarian-playbook-is-always-the-same-the-week-1-winner-of-our-summer-reading-contest.html"
+        },
+        {
+          name: "Coffee recipe calculator",
+          desc: "",
+          url: "https://alex-markin.com/coffee"
+        }
+      ],
       social_links: [
         {
           platform: "site",
           url: "https://alex-markin.com/"
         },
         {
-          platform: "linkedin",
-          url: "https://www.linkedin.com/in/alex-markin-1b1b1b234/"
-        },
-        {
           platform: "insta",
           url: "https://www.instagram.com/murlexander/"
+        },
+        {
+          platform: "flickr",
+          url: "https://www.flickr.com/photos/194911743@N06/"
+        },
+        {
+          platform: "substack",
+          url: "https://substack.com/@alexmarkin"
         },
         {
           platform: "github",
           url: "https://github.com/murlexander"
         },
         {
-          platform: "flickr",
-          url: "https://www.flickr.com/photos/194911743@N06/"
+          platform: "linkedin",
+          url: "https://www.linkedin.com/in/alex-markin-1b1b1b234/"
         }
       ],
       photo: "/images/team/alex.jpg"
