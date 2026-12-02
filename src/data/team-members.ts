@@ -191,16 +191,16 @@ export const teamMembers: TeamMembersData = {
           url: "https://alex-markin.com/"
         },
         {
+          platform: "substack",
+          url: "https://substack.com/@alexmarkin"
+        },
+        {
           platform: "insta",
           url: "https://www.instagram.com/murlexander/"
         },
         {
           platform: "flickr",
           url: "https://www.flickr.com/photos/194911743@N06/"
-        },
-        {
-          platform: "substack",
-          url: "https://substack.com/@alexmarkin"
         },
         {
           platform: "github",
